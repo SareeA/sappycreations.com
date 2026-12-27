@@ -5,3 +5,5 @@ The Sappy Creations site: the Pogo Arena page (same design as https://sareea.git
 
 Pogo Arena's policies and `app-ads.txt` stay at https://sareea.github.io/ (repository `sareea.github.io`). The store
 listings and ad networks read them there, so don't move them without updating those. The first studio design is the tag `studio-v1`.
+
+After changing `style.css`, `home.css` or `home.js`, change its `?v=` in `index.html` too, or visitors keep the old copy for a while.
