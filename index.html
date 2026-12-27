@@ -17,13 +17,26 @@
   <link rel="preload" href="fonts/the-bomb-sound.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=13471b79">
   <link rel="stylesheet" href="home.css?v=7f915589">
+  <link rel="stylesheet" href="nav.css">
+  <script src="nav.js" defer></script>
   <script src="home.js?v=b3e9246f" defer></script>
 </head>
 <body class="home">
-  <div class="bar show top">
-    <a href="#top" aria-label="Back to the top"><img src="img/pogo-arena-logo.webp" width="900" height="317" alt="Pogo Arena"></a>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dbar"><span>Play free<small>on Google Play</small></span></a>
-  </div>
+  <header class="topnav">
+    <nav aria-label="Main">
+      <a class="mark" href="./" aria-label="Sappy Creations home"><img src="img/icon.png" width="180" height="180" alt=""></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Open the menu"><i></i><i></i><i></i></button>
+      <ul id="tabs">
+        <li><button class="tab" type="button" aria-expanded="false" aria-controls="sub-games" aria-current="page">Games</button>
+          <div class="sub" id="sub-games"><a href="./#pogo-arena"><img src="img/pogo-arena-logo.webp" width="900" height="317" alt=""><span>Pogo Arena<small>Free on Google Play</small></span></a></div></li>
+        <li><a class="tab" href="about.html">About us</a></li>
+        <li><a class="tab" href="press.html">Press</a></li>
+        <li><button class="tab" type="button" aria-expanded="false" aria-controls="sub-support">Support</button>
+          <div class="sub" id="sub-support"><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div></li>
+      </ul>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dnav"><span>Play free</span></a>
+    </nav>
+  </header>
 
   <main id="top">
     <section class="hero">
@@ -38,7 +51,7 @@
       <h1><span class="plate"><img src="img/studio-logo.webp" width="932" height="400" alt="Sappy Creations"></span><img class="game" src="img/pogo-arena-logo.webp" width="900" height="317" alt="Pogo Arena" fetchpriority="high"></h1>
     </section>
 
-    <section class="block lilac">
+    <section class="block lilac" id="pogo-arena">
       <div class="wrap duo">
         <div class="center">
           <h2><span class="punch">Play now</span></h2>
@@ -176,7 +189,7 @@
   <footer class="site">
     <div class="wrap">
       <p>&copy; 2026 Sappy Creations. Pogo Arena is made by Sappy Creations.</p>
-      <p><a href="https://sareea.github.io/terms.html">Terms</a><a href="https://sareea.github.io/privacy.html">Privacy policy</a><a href="https://sareea.github.io/support.html">Support</a><a href="mailto:support@sappycreations.com">support@sappycreations.com</a></p>
+      <p><a href="about.html">About us</a><a href="press.html">Press</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="mailto:support@sappycreations.com">support@sappycreations.com</a></p>
     </div>
   </footer>
 </body>

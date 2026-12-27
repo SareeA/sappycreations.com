@@ -104,3 +104,16 @@ header.site nav a[aria-current="page"] { color: var(--text); box-shadow: inset 0
 footer.site { margin-top: 72px; }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 24px 16px 40px; color: var(--muted); font-size: 16px; }
 footer.site p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+
+/* ---------- About us and Press ---------- */
+
+.doc .studio-logo { display: block; width: min(100%, 360px); height: auto; margin: 8px 0 12px; padding: 14px 22px; background: #fff; border: 4px solid #000; border-radius: 16px; box-shadow: 0 6px 0 #000; }
+.doc .trailer { display: block; width: 100%; height: auto; border: 3px solid #000; border-radius: 12px; background: #000; }
+.doc .kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 12px 0; padding: 0; list-style: none; }
+.doc .kit li { margin: 0; }
+.kit a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 10px; border: 3px solid var(--line); border-radius: 12px; background: var(--deck); color: var(--text); text-decoration: none; }
+.kit a:hover { border-color: var(--hazard); color: var(--text); }
+.kit img { display: block; width: 100%; height: 200px; object-fit: contain; }
+.kit .logo img { height: 110px; padding: 12px; background: #fff; border-radius: 8px; }
+.kit span { font-weight: 700; line-height: 1.3; }
+.kit small { display: block; font-weight: 400; color: var(--muted); }

@@ -136,11 +136,6 @@ if (!still) {
     box.addEventListener(ev, () => { watch.disconnect(); clearInterval(timer); }, { once: true, passive: true });
 }
 
-// The bar's Play button is there from the start on a computer; its logo waits until the big one has gone.
-const bar = $('.bar');
-new IntersectionObserver(([e]) => bar.classList.toggle('top', e.isIntersecting), { threshold: 0.35 }).observe($('.hero'));
-new IntersectionObserver(([e]) => { bar.classList.toggle('show', !e.isIntersecting); bar.inert = e.isIntersecting; }, { threshold: 0.3 }).observe($('.finale'));
-
 // Clips play only while on screen; headlines and characters come in once.
 if (!still) {
   const clips = new IntersectionObserver(es => es.forEach(({ target, isIntersecting }) =>

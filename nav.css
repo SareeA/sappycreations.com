@@ -1,0 +1,93 @@
+/* Top bar on every page. The navy is the outline of the game's gold buttons; the page you are on sits on a slanted
+   gold plate, like those buttons. It sits above the page, never over it: nothing may cover the gameplay. */
+
+.topnav {
+  --navy: #1b2036; --gold-hi: #ffe45c; --gold: #ffc800; --gold-lo: #e57f00;
+  position: sticky; top: 0; z-index: 20; height: 64px; background: var(--navy); border-bottom: 3px solid #000;
+  font-family: var(--display); letter-spacing: 0.04em;
+}
+.topnav > nav { display: flex; align-items: center; gap: 8px; height: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+
+.topnav .mark { flex: none; display: block; margin-right: 14px; padding: 4px; border-radius: 10px; }
+.topnav .mark img { display: block; width: 40px; height: 40px; filter: drop-shadow(0 3px 0 #000); }
+
+.topnav ul { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.topnav li { position: relative; }
+
+/* Tabs: links and the two that open a menu look the same. */
+.topnav .tab {
+  position: relative; display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px;
+  border: 0; background: none; cursor: pointer; text-decoration: none; text-transform: uppercase;
+  font: 400 19px/1 var(--display); letter-spacing: 0.04em; color: #fff; text-shadow: var(--ink-thin);
+}
+.topnav .tab::before {
+  content: ""; position: absolute; inset: 4px 2px; z-index: -1; border: 3px solid #000; border-radius: 8px; transform: skewX(-7deg);
+  background: linear-gradient(var(--gold-hi), var(--gold) 45%, #ffb700); box-shadow: inset 0 -5px 0 var(--gold-lo), 0 3px 0 #000;
+  opacity: 0; scale: 0.9; transition: opacity 0.15s, scale 0.15s;
+}
+.topnav .tab { isolation: isolate; }
+.topnav .tab:hover { color: var(--gold-hi); }
+.topnav .tab[aria-current="page"] { color: #fff; }
+.topnav .tab[aria-current="page"]::before { opacity: 1; scale: 1; }
+.topnav button.tab::after { content: ""; width: 0; height: 0; border: solid transparent; border-width: 6px 5px 0; border-top-color: currentColor; transition: rotate 0.15s; }
+.topnav button.tab[aria-expanded="true"]::after { rotate: 180deg; }
+
+/* Menus under a tab */
+.topnav .sub {
+  position: absolute; left: 0; top: calc(100% + 10px); min-width: 250px; padding: 8px;
+  background: var(--navy); border: 3px solid #000; border-radius: 12px; box-shadow: 0 6px 0 #000;
+  opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.15s, translate 0.15s, visibility 0s 0.15s;
+}
+.topnav [aria-expanded="true"] + .sub { opacity: 1; visibility: visible; translate: 0; transition: opacity 0.15s, translate 0.15s; }
+.topnav .sub a {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; text-decoration: none; text-transform: uppercase;
+  font-size: 18px; line-height: 1.1; color: #fff; text-shadow: var(--ink-thin);
+}
+.topnav .sub a:hover, .topnav .sub a:focus-visible { background: #2b3358; color: var(--gold-hi); }
+.topnav .sub a[aria-current="page"] { background: #2b3358; }
+.topnav .sub img { flex: none; width: 92px; height: auto; filter: drop-shadow(0 3px 0 #000); }
+.topnav .sub span { white-space: nowrap; }
+.topnav .sub small { display: block; margin-top: 5px; font-size: 13px; color: #c9cff0; text-shadow: none; letter-spacing: 0.05em; }
+
+/* Play button, the game's gold button made small */
+.topnav .play {
+  flex: none; margin-left: auto; display: inline-block; padding: 8px 18px 12px; border: 3px solid #000; border-radius: 8px; transform: skewX(-7deg);
+  background: linear-gradient(var(--gold-hi), var(--gold) 45%, #ffb700); box-shadow: inset 0 -6px 0 var(--gold-lo), inset 0 2px 0 #fff3a8, 0 4px 0 #000;
+  font: 400 19px/1 var(--display); letter-spacing: 0.045em; text-transform: uppercase; text-decoration: none; color: #fff; text-shadow: var(--ink-thin);
+}
+.topnav .play > span { display: block; transform: skewX(7deg); }
+.topnav .play:hover { color: #fff; filter: brightness(1.07); }
+.topnav .play:active { translate: 0 3px; box-shadow: inset 0 -4px 0 var(--gold-lo), inset 0 2px 0 #fff3a8, 0 1px 0 #000; }
+
+.topnav .menu { display: none; }
+.topnav :focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+/* Phones and small tablets: the tabs fold into a Menu button and open as a panel under the bar. */
+@media (max-width: 860px) {
+  .topnav .mark { margin-right: auto; }
+  .topnav .play { margin-left: 0; padding: 7px 14px 11px; font-size: 17px; }
+  .topnav .menu {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 44px; padding: 0 11px;
+    border: 3px solid #000; border-radius: 8px; background: #2b3358; cursor: pointer;
+  }
+  .topnav .menu i { display: block; height: 3px; border-radius: 2px; background: #fff; transition: rotate 0.2s, translate 0.2s, opacity 0.2s; }
+  .topnav .menu[aria-expanded="true"] i:nth-child(1) { translate: 0 8px; rotate: 45deg; }
+  .topnav .menu[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+  .topnav .menu[aria-expanded="true"] i:nth-child(3) { translate: 0 -8px; rotate: -45deg; }
+
+  .topnav ul {
+    position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 14px 18px;
+    max-height: calc(100svh - 67px); overflow-y: auto; background: var(--navy); border-bottom: 3px solid #000;
+    visibility: hidden; opacity: 0; translate: 0 -8px; transition: opacity 0.2s, translate 0.2s, visibility 0s 0.2s;
+  }
+  .topnav .menu[aria-expanded="true"] ~ ul { visibility: visible; opacity: 1; translate: 0; transition: opacity 0.2s, translate 0.2s; }
+  .topnav .tab { width: 100%; height: 52px; font-size: 22px; }
+  .topnav .tab::before { inset: 5px 6px; }
+  .topnav button.tab::after { margin-left: auto; }
+  .topnav .sub { position: static; display: none; min-width: 0; margin: 2px 0 8px 14px; padding: 4px; border-width: 0 0 0 3px; border-color: #ffc800; border-radius: 0; box-shadow: none; opacity: 1; visibility: visible; translate: 0; }
+  .topnav [aria-expanded="true"] + .sub { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topnav *, .topnav *::before, .topnav *::after { transition: none !important; }
+}

@@ -5,24 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pogo Arena Terms of Service</title>
   <meta name="description" content="The terms for playing Pogo Arena by Sappy Creations: purchases, virtual items, online play, fair play and your rights.">
-  <meta name="theme-color" content="#101833">
+  <meta name="theme-color" content="#1b2036">
+  <link rel="icon" href="img/icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
   <link rel="preload" href="fonts/the-bomb-sound.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nav.css">
+  <script src="nav.js" defer></script>
 </head>
 <body>
+  <header class="topnav">
+    <nav aria-label="Main">
+      <a class="mark" href="./" aria-label="Sappy Creations home"><img src="img/icon.png" width="180" height="180" alt=""></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Open the menu"><i></i><i></i><i></i></button>
+      <ul id="tabs">
+        <li><button class="tab" type="button" aria-expanded="false" aria-controls="sub-games">Games</button>
+          <div class="sub" id="sub-games"><a href="./#pogo-arena"><img src="img/pogo-arena-logo.webp" width="900" height="317" alt=""><span>Pogo Arena<small>Free on Google Play</small></span></a></div></li>
+        <li><a class="tab" href="about.html">About us</a></li>
+        <li><a class="tab" href="press.html">Press</a></li>
+        <li><button class="tab" type="button" aria-expanded="false" aria-controls="sub-support" aria-current="page">Support</button>
+          <div class="sub" id="sub-support"><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html" aria-current="page">Terms of service</a></div></li>
+      </ul>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dnav"><span>Play free</span></a>
+    </nav>
+  </header>
   <div class="wrap">
-    <header class="site">
-      <a class="brand" href="./">Pogo Arena</a>
-      <nav aria-label="Site">
-        <a href="./">Home</a>
-        <a href="terms.html" aria-current="page">Terms</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
-      </nav>
-    </header>
 
     <main class="doc">
       <h1>Terms of Service</h1>
@@ -98,7 +107,7 @@
   <footer class="site">
     <div class="wrap">
       <p>&copy; 2026 Sappy Creations</p>
-      <p><a href="./">Home</a><a href="support.html">Support</a><a href="mailto:support@sappycreations.com">support@sappycreations.com</a></p>
+      <p><a href="about.html">About us</a><a href="press.html">Press</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="mailto:support@sappycreations.com">support@sappycreations.com</a></p>
     </div>
   </footer>
 </body>
