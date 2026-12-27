@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sappy Creations</title>
+  <meta name="description" content="Sappy Creations is an independent game studio in Australia and the maker of Pogo Arena, a free pogo brawler for phones.">
+  <meta name="theme-color" content="#ffdde1">
+  <link rel="canonical" href="https://sappycreations.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sappy Creations">
+  <meta property="og:description" content="An independent game studio in Australia. Makers of Pogo Arena.">
+  <meta property="og:url" content="https://sappycreations.com/">
+  <meta property="og:image" content="https://sappycreations.com/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Titan+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="stage">
+        <h1><img src="img/logo.webp" width="932" height="400" alt="Sappy Creations"></h1>
+        <p>Games made with heart</p>
+        <span class="stream" aria-hidden="true"></span>
+        <svg class="flare" viewBox="0 0 300 120" aria-hidden="true"><path d="M137 0C137 70 100 112 0 120H300C200 112 163 70 163 0Z"/></svg>
+      </div>
+    </section>
+
+    <div class="pool">
+      <section class="game wrap">
+        <video muted loop playsinline preload="none" poster="img/gameplay.webp" width="1280" height="720" aria-label="A match of Pogo Arena: four riders bounce across the board"><source src="gameplay.mp4" type="video/mp4"></video>
+        <div>
+          <h2><img src="img/pogo-arena-logo.webp" width="900" height="317" alt="Pogo Arena"></h2>
+          <p>Four riders bounce around one board for ninety seconds, claiming squares and stealing them back.</p>
+          <p class="buttons">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dstudio">Play free on Google Play</a>
+            <a href="https://sareea.github.io/">Visit the game's page</a>
+          </p>
+          <p class="note">Out now in selected countries. Coming soon to the App Store.</p>
+        </div>
+      </section>
+
+      <section class="contact wrap">
+        <h2>Write to us</h2>
+        <p>We're an independent studio in Australia. Players, press and partners all reach us here.</p>
+        <a class="mail" href="mailto:support@sappycreations.com">support@<wbr>sappycreations.com</a>
+      </section>
+
+      <footer class="wrap">
+        <p>&copy; 2026 Sappy Creations</p>
+        <p><a href="https://sareea.github.io/support.html">Pogo Arena support</a> <a href="https://sareea.github.io/privacy.html">Privacy</a> <a href="https://sareea.github.io/terms.html">Terms</a></p>
+      </footer>
+    </div>
+  </main>
+  <script>
+    // The clip plays only while it is on screen, and not for visitors who ask for less motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      new IntersectionObserver(([e]) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(), { threshold: 0.25 }).observe(document.querySelector('video'));
+    else document.querySelector('video').controls = true;
+  </script>
+</body>
+</html>
