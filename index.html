@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Titan+One&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <main>
@@ -28,23 +29,90 @@
         <p>Games made with heart</p>
         <span class="stream" aria-hidden="true"></span>
         <svg class="flare" viewBox="0 0 300 120" aria-hidden="true"><path d="M137 0C137 70 100 112 0 120H300C200 112 163 70 163 0Z"/></svg>
+        <div class="peek" aria-hidden="true"><img src="img/peek/8.webp" width="239" height="340" alt="" style="--n:0"><img src="img/peek/4.webp" width="279" height="340" alt="" style="--n:1"><img src="img/peek/2.webp" width="297" height="340" alt="" style="--n:2"><img src="img/peek/11.webp" width="244" height="340" alt="" style="--n:3"><img src="img/peek/5.webp" width="274" height="340" alt="" style="--n:4"></div>
       </div>
     </section>
 
     <div class="pool">
       <section class="game wrap">
-        <video muted loop playsinline preload="none" poster="img/gameplay.webp" width="1280" height="720" aria-label="A match of Pogo Arena: four riders bounce across the board"><source src="gameplay.mp4" type="video/mp4"></video>
+        <video class="loop" muted loop playsinline preload="none" poster="img/gameplay.webp" width="1280" height="720" aria-label="A match of Pogo Arena: four riders bounce across the board"><source src="video/gameplay.mp4" type="video/mp4"></video>
         <div>
           <h2><img src="img/pogo-arena-logo.webp" width="900" height="317" alt="Pogo Arena"></h2>
           <p>Four riders bounce around one board for ninety seconds, claiming squares and stealing them back.</p>
           <p class="buttons">
-            <a class="btn" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dstudio">Play free on Google Play</a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dtop">Play free on Google Play</a>
             <a href="https://sareea.github.io/">Visit the game's page</a>
           </p>
           <p class="note">Out now in selected countries. Coming soon to the App Store.</p>
         </div>
       </section>
 
+      <section class="wrap">
+        <h2>Watch the trailer</h2>
+        <video class="trailer" controls playsinline preload="none" poster="img/trailer-v3.webp" width="1280" height="720" aria-label="Pogo Arena trailer, 30 seconds"><source src="video/trailer-v3.mp4" type="video/mp4"></video>
+      </section>
+
+      <section class="shots" aria-label="Screenshots">
+        <div class="slider">
+<ul class="track" tabindex="0" aria-label="Screenshots, scroll sideways">
+          <li class="slide" id="shot-1"><img src="img/shots/1.webp" srcset="img/shots/1-s.webp 760w, img/shots/1.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Bounce. Battle. Win. Four riders fight for squares on the board."></li>
+          <li class="slide" id="shot-2"><img src="img/shots/2.webp" srcset="img/shots/2-s.webp 760w, img/shots/2.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Blast the arena! A mortar bomb goes off on the board." loading="lazy"></li>
+          <li class="slide" id="shot-3"><img src="img/shots/3.webp" srcset="img/shots/3-s.webp 760w, img/shots/3.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Bounce big. Score big! A rider banks 38 squares at once." loading="lazy"></li>
+          <li class="slide" id="shot-4"><img src="img/shots/4.webp" srcset="img/shots/4-s.webp 760w, img/shots/4.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Catch the fever! Fever Time starts with 20 seconds left." loading="lazy"></li>
+          <li class="slide" id="shot-5"><img src="img/shots/5.webp" srcset="img/shots/5-s.webp 760w, img/shots/5.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Freeze the competition! A rival is frozen in ice." loading="lazy"></li>
+          <li class="slide" id="shot-6"><img src="img/shots/6.webp" srcset="img/shots/6-s.webp 760w, img/shots/6.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="4 players. One arena. Online battles." loading="lazy"></li>
+          <li class="slide" id="shot-7"><img src="img/shots/7.webp" srcset="img/shots/7-s.webp 760w, img/shots/7.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Unlock. Upgrade. Unleash. The power-up upgrade screen." loading="lazy"></li>
+          <li class="slide" id="shot-8"><img src="img/shots/8.webp" srcset="img/shots/8-s.webp 760w, img/shots/8.webp 1400w" sizes="(max-width: 760px) 86vw, 900px" width="1400" height="644" alt="Find your legend. The rider screen, showing Dragon Drew." loading="lazy"></li>
+        </ul>
+          <button class="arrow prev" type="button" aria-label="Previous screenshot" hidden></button>
+          <button class="arrow next" type="button" aria-label="Next screenshot" hidden></button>
+        </div>
+        <div class="dots"></div>
+      </section>
+    </div>
+
+    <div class="petal">
+      <svg class="drips red" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V22C1172 22 1166 34 1164 58s-26 24-28 0-8-34-34-34-42 6-46 44-34 38-38 0-16-46-60-46-84 4-90 30-30 26-34 0-24-32-70-32-70 8-74 62-36 50-40 0-20-58-64-58-86 2-92 26-28 24-32 0-26-28-66-28-58 10-62 48-34 40-38 0-18-44-56-44-70 4-74 32-28 28-32 0S44 22 0 22Z"/></svg>
+      <section class="riders">
+        <div class="wrap duo">
+          <div>
+            <h2>Meet all 60 riders</h2>
+            <p>Crabs, vikings, pumpkins and a kid with a paper bag on their head. Each one has their own speed, attack and defence.</p>
+          </div>
+          <video class="loop" muted loop playsinline preload="none" poster="img/rider-roll-call.webp" width="1280" height="720" aria-label="Riders Frostbyte Flynn, Ninja Nibbles and Cosmic Casey bounce in"><source src="video/rider-roll-call.mp4" type="video/mp4"></video>
+        </div>
+        <div class="marquee" aria-hidden="true"></div>
+      </section>
+
+      <section class="wrap">
+        <h2>Ten power-ups to shake up a match</h2>
+        <ul class="powers">
+          <li><img src="img/powers/freeze.webp" alt="" width="300" height="497" loading="lazy"><h3>Freeze</h3><p>Stop a rival cold.</p></li>
+          <li><img src="img/powers/mortar.webp" alt="" width="300" height="497" loading="lazy"><h3>Mortar</h3><p>Lob a bomb a few squares ahead.</p></li>
+          <li><img src="img/powers/magnet.webp" alt="" width="300" height="497" loading="lazy"><h3>Magnet</h3><p>Pull nearby squares to your colour.</p></li>
+          <li><img src="img/powers/lightning.webp" alt="" width="300" height="497" loading="lazy"><h3>Lightning</h3><p>Zap and stun your rivals.</p></li>
+          <li><img src="img/powers/shield.webp" alt="" width="300" height="497" loading="lazy"><h3>Shield</h3><p>Block the next hit.</p></li>
+          <li><img src="img/powers/slam.webp" alt="" width="300" height="497" loading="lazy"><h3>Slam</h3><p>Land hard and knock rivals back.</p></li>
+          <li><img src="img/powers/ghost.webp" alt="" width="300" height="497" loading="lazy"><h3>Ghost</h3><p>Hop straight through other riders.</p></li>
+          <li><img src="img/powers/trap.webp" alt="" width="300" height="497" loading="lazy"><h3>Trap</h3><p>Drop a mine where you land.</p></li>
+          <li><img src="img/powers/splash.webp" alt="" width="300" height="497" loading="lazy"><h3>Splash</h3><p>Claim every square around you.</p></li>
+          <li><img src="img/powers/time.webp" alt="" width="300" height="497" loading="lazy"><h3>Time</h3><p>Add seconds to the clock.</p></li>
+      </ul>
+      </section>
+
+      <section class="wrap pair">
+        <figure><video class="loop" muted loop playsinline preload="none" poster="img/pack-opening.webp" width="1280" height="720" aria-label="A legendary card pack opens to reveal Dragon Drew"><source src="video/pack-opening.mp4" type="video/mp4"></video><figcaption>Tear open packs to find legendary riders.</figcaption></figure>
+        <figure><img src="img/online-battle.webp" width="1280" height="720" loading="lazy" alt="4-player online battles"><figcaption>Battle online. Some matches include computer-controlled riders to keep waits short.</figcaption></figure>
+      </section>
+
+      <section class="wrap last">
+        <video class="loop" muted loop playsinline preload="none" poster="img/animated-banner.webp" width="1280" height="426" aria-label="Pogo Arena: Bounce. Battle. Win."><source src="video/animated-banner.mp4" type="video/mp4"></video>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.sappycreations.pogoarena&amp;referrer=utm_source%3Dsappycreations%26utm_medium%3Dreferral%26utm_campaign%3Dbottom">Play free on Google Play</a>
+      </section>
+    </div>
+
+    <div class="pool end">
+      <svg class="drips pink" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V22C1172 22 1166 34 1164 58s-26 24-28 0-8-34-34-34-42 6-46 44-34 38-38 0-16-46-60-46-84 4-90 30-30 26-34 0-24-32-70-32-70 8-74 62-36 50-40 0-20-58-64-58-86 2-92 26-28 24-32 0-26-28-66-28-58 10-62 48-34 40-38 0-18-44-56-44-70 4-74 32-28 28-32 0S44 22 0 22Z"/></svg>
       <section class="contact wrap">
         <h2>Write to us</h2>
         <p>We're an independent studio in Australia. Players, press and partners all reach us here.</p>
@@ -57,11 +125,5 @@
       </footer>
     </div>
   </main>
-  <script>
-    // The clip plays only while it is on screen, and not for visitors who ask for less motion.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      new IntersectionObserver(([e]) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(), { threshold: 0.25 }).observe(document.querySelector('video'));
-    else document.querySelector('video').controls = true;
-  </script>
 </body>
 </html>
