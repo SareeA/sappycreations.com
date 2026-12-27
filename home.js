@@ -160,5 +160,13 @@ film.addEventListener('click', e => { if (e.target === film) film.close(); });
 
 // Posters open full size
 const view = $('.view'), big = $('img', view);
-$$('.wall button').forEach(b => b.onclick = () => { big.src = b.dataset.full; big.alt = $('img', b).alt; view.showModal(); });
+$$('.wall button').forEach(b => b.onclick = () => { 
+  // The small picture shows at once at full size; the sharp one replaces it when it has arrived.
+  const small = $('img', b), full = new Image();
+  big.src = small.currentSrc || small.src; big.alt = small.alt;
+  big.style.setProperty('--shape', small.getAttribute('width') / small.getAttribute('height'));
+  view.showModal();
+  full.onload = () => { if (big.alt === small.alt) big.src = full.src; };
+  full.src = b.dataset.full;
+});
 view.addEventListener('click', e => { if (e.target === view) view.close(); });

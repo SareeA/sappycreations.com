@@ -232,7 +232,7 @@ dialog form { text-align: right; margin-bottom: 12px; }
 .words > div { animation-direction: reverse; padding: 10px 0 14px; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.1; color: #fff; text-shadow: var(--ink); white-space: nowrap; }
 .words i { width: 0.5em; height: 0.5em; margin: 0 0.6em; background: #000; rotate: 45deg; }
 .view { width: max-content; max-width: 94vw; }
-.view img { display: block; max-width: 94vw; max-height: 82svh; width: auto; height: auto; border: 8px solid #000; border-radius: 18px; }
+.view img { display: block; width: min(94vw, 82svh * var(--shape, 1)); height: auto; border: 8px solid #000; border-radius: 18px; }
 
 /* ---------- Finish ---------- */
 .finale { min-height: 860px; padding-bottom: 90px; display: grid; align-items: center; }
