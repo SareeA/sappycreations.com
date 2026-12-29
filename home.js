@@ -2,6 +2,7 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 document.documentElement.classList.add('js');
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('ready'), 300));
 
 // One picker for all three sections: a strip of buttons, back and next, arrow keys.
 function picker(box, items, face, show, first = 5) {

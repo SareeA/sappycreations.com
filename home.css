@@ -1,7 +1,8 @@
 /* Pogo Arena home page. Flat bright sections with an angled, broken edge that climb over each other; the game's own
    lettering, gold slanted button and power-up silhouettes. All text is The Bomb Sound, as in the game. */
 
-html { scroll-behavior: smooth; background: #000; }
+html { background: #000; }
+html.ready { scroll-behavior: smooth; }   /* set once the page has loaded, so a link straight to a section lands at once */
 main { overflow-x: clip; }
 .home {
   --edge: clamp(84px, 14.2vw, 270px); --shift: 0px; --dark: #1b2036; --gold: #ffb700;
@@ -27,8 +28,9 @@ main { overflow-x: clip; }
 .nav[hidden] { display: none; }
 
 /* ---------- Opening ---------- */
-.hero { position: relative; height: calc(100svh - 67px); min-height: 480px; max-height: 1100px; overflow: hidden; }
+.hero { position: relative; height: calc(100svh - 95px); min-height: 480px; max-height: max(1100px, 50vw); overflow: hidden; }   /* leaves a strip of blue below */
 .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .fill { object-position: 50% 100%; }   /* any trimming comes off the crowd, never the board's front row */
 /* Small and in the corner, over the crowd: nothing may cover the gameplay. */
 .hero h1 { position: absolute; left: 22px; top: 14px; display: flex; align-items: center; gap: 16px; margin: 0; transform-origin: 0 0; animation: slam 0.4s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .hero h1 img { display: block; width: clamp(200px, 19vw, 320px); height: auto; filter: drop-shadow(0 5px 0 #0006); }
@@ -50,6 +52,7 @@ main { overflow-x: clip; }
   background: var(--c); color: #fff; text-align: center;
   clip-path: polygon(0 var(--edge), 50% calc(var(--edge) * 0.4), 50% calc(var(--edge) * 0.63), 100% 0, 100% 100%, 0 100%);
 }
+.blue { --c: #2ba4ff; color: #04164d; }
 .lilac { --c: #b59ff9; color: #6a0fd6; }
 .magenta { --c: #c028ff; }
 .violet { --c: #8318f5; }
@@ -57,8 +60,13 @@ main { overflow-x: clip; }
 .plum { --c: #4f3950; }
 .film { --c: #000; }
 /* The game's power-up silhouettes, drifting. */
-.lilac::before, .magenta::before, .gold::before, .plum::before {
+.blue::before, .lilac::before, .magenta::before, .gold::before, .plum::before {
   content: ""; position: absolute; inset: -825px 0 0 -1050px; background: url("img/shapes.webp") 0 0 / 1050px 825px; opacity: 0.13; animation: drift 90s linear infinite;
+}
+/* The first one only takes a shallow bite out of the opening video, and stays put: the whole board shows. */
+#pogo-arena {
+  --top: clamp(44px, 6vw, 130px); margin-top: calc(var(--top) * -1); padding-top: calc(var(--top) + 40px); animation: none;
+  clip-path: polygon(0 var(--top), 50% calc(var(--top) * 0.4), 50% calc(var(--top) * 0.63), 100% 0, 100% 100%, 0 100%);
 }
 .plum::before { opacity: 0.07; }
 .gold::before { opacity: 0.2; }
@@ -147,7 +155,8 @@ main { overflow-x: clip; }
 
 /* Abilities: the match runs across the whole page, cut above and below by the same stepped edge as the sections. */
 .abilities::before { animation: none; }
-.band { --h: min(56.25vw, 100svh - 150px); position: relative; height: max(var(--h), var(--edge) * 2.4); margin: calc(var(--edge) * -0.4 + 34px) 0 calc(var(--edge) * -0.4 + 26px); }
+/* Its slant is shallower than the sections', so little of the match is cut away. */
+.band { --edge: clamp(36px, 5vw, 110px); --h: min(56.25vw, 100svh - 130px); position: relative; height: max(var(--h), var(--edge) * 2.4); margin: calc(var(--edge) * -0.4 + 30px) 0 calc(var(--edge) * -0.4 + 26px); }
 .cut {
   position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
   clip-path: polygon(0 var(--edge), 50% calc(var(--edge) * 0.4), 50% calc(var(--edge) * 0.63), 100% 0, 100% calc(100% - var(--edge)), 50% calc(100% - var(--edge) * 0.37), 50% calc(100% - var(--edge) * 0.6), 0 100%);
@@ -155,7 +164,7 @@ main { overflow-x: clip; }
 .cut.held { cursor: grabbing; }
 .reel, .reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .reel { background: var(--dark); box-shadow: 0 0 0 6px #000; }   /* the line is the seam you see while swiping */
-.reel img, .reel video { object-fit: cover; object-position: 50% 60%; pointer-events: none; }
+.reel img, .reel video { object-fit: cover; object-position: 50% 15%; pointer-events: none; }
 .reel video { opacity: 0; }
 .reel.live video { opacity: 1; }
 .go { position: absolute; left: calc(50% - 48px); top: calc(50% - 38px); width: 96px; height: 76px; padding: 0 0 8px; }
