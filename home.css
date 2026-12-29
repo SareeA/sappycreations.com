@@ -5,7 +5,7 @@ html { background: #000; }
 html.ready { scroll-behavior: smooth; }   /* set once the page has loaded, so a link straight to a section lands at once */
 main { overflow-x: clip; }
 .home {
-  --edge: clamp(84px, 14.2vw, 270px); --shift: 0px; --hero: clamp(480px, min(100svh - 160px, max(56.25vw, 78svh)), max(1100px, 50vw)); --dark: #1b2036; --gold: #ffb700;
+  --edge: clamp(84px, 14.2vw, 270px); --shift: 0px; --hero: clamp(480px, min(100svh - 160px, max(56.25vw, 78svh)), max(1100px, 50vw)); --film: 56.25vw; --strip: 0.112; --dark: #1b2036; --gold: #ffb700;
   /* The game's text: black grown round the letters, then a hard drop. Layers of hard shadows keep it one merged shape. */
   --ink: 0.070em 0.000em 0 #000, 0.067em 0.022em 0 #000, 0.057em 0.041em 0 #000, 0.041em 0.057em 0 #000, 0.022em 0.067em 0 #000, 0.000em 0.070em 0 #000, -0.022em 0.067em 0 #000, -0.041em 0.057em 0 #000, -0.057em 0.041em 0 #000, -0.067em 0.022em 0 #000, -0.070em 0.000em 0 #000, -0.067em -0.022em 0 #000, -0.057em -0.041em 0 #000, -0.041em -0.057em 0 #000, -0.022em -0.067em 0 #000, -0.000em -0.070em 0 #000, 0.022em -0.067em 0 #000, 0.041em -0.057em 0 #000, 0.057em -0.041em 0 #000, 0.067em -0.022em 0 #000, 0.070em 0.050em 0 #000, 0.067em 0.072em 0 #000, 0.057em 0.091em 0 #000, 0.041em 0.107em 0 #000, 0.022em 0.117em 0 #000, 0.000em 0.120em 0 #000, -0.022em 0.117em 0 #000, -0.041em 0.107em 0 #000, -0.057em 0.091em 0 #000, -0.067em 0.072em 0 #000, -0.070em 0.050em 0 #000, -0.067em 0.028em 0 #000, -0.057em 0.009em 0 #000, -0.041em -0.007em 0 #000, -0.022em -0.017em 0 #000, -0.000em -0.020em 0 #000, 0.022em -0.017em 0 #000, 0.041em -0.007em 0 #000, 0.057em 0.009em 0 #000, 0.067em 0.028em 0 #000, 0.070em 0.100em 0 #000, 0.067em 0.122em 0 #000, 0.057em 0.141em 0 #000, 0.041em 0.157em 0 #000, 0.022em 0.167em 0 #000, 0.000em 0.170em 0 #000, -0.022em 0.167em 0 #000, -0.041em 0.157em 0 #000, -0.057em 0.141em 0 #000, -0.067em 0.122em 0 #000, -0.070em 0.100em 0 #000, -0.067em 0.078em 0 #000, -0.057em 0.059em 0 #000, -0.041em 0.043em 0 #000, -0.022em 0.033em 0 #000, -0.000em 0.030em 0 #000, 0.022em 0.033em 0 #000, 0.041em 0.043em 0 #000, 0.057em 0.059em 0 #000, 0.067em 0.078em 0 #000, 0.070em 0.150em 0 #000, 0.067em 0.172em 0 #000, 0.057em 0.191em 0 #000, 0.041em 0.207em 0 #000, 0.022em 0.217em 0 #000, 0.000em 0.220em 0 #000, -0.022em 0.217em 0 #000, -0.041em 0.207em 0 #000, -0.057em 0.191em 0 #000, -0.067em 0.172em 0 #000, -0.070em 0.150em 0 #000, -0.067em 0.128em 0 #000, -0.057em 0.109em 0 #000, -0.041em 0.093em 0 #000, -0.022em 0.083em 0 #000, -0.000em 0.080em 0 #000, 0.022em 0.083em 0 #000, 0.041em 0.093em 0 #000, 0.057em 0.109em 0 #000, 0.067em 0.128em 0 #000;
   --ink-s: 0.075em 0.000em 0 #000, 0.065em 0.037em 0 #000, 0.038em 0.065em 0 #000, 0.000em 0.075em 0 #000, -0.037em 0.065em 0 #000, -0.065em 0.037em 0 #000, -0.075em 0.000em 0 #000, -0.065em -0.037em 0 #000, -0.038em -0.065em 0 #000, -0.000em -0.075em 0 #000, 0.038em -0.065em 0 #000, 0.065em -0.038em 0 #000, 0.075em 0.070em 0 #000, 0.065em 0.107em 0 #000, 0.038em 0.135em 0 #000, 0.000em 0.145em 0 #000, -0.037em 0.135em 0 #000, -0.065em 0.107em 0 #000, -0.075em 0.070em 0 #000, -0.065em 0.033em 0 #000, -0.038em 0.005em 0 #000, -0.000em -0.005em 0 #000, 0.038em 0.005em 0 #000, 0.065em 0.032em 0 #000, 0.075em 0.130em 0 #000, 0.065em 0.167em 0 #000, 0.038em 0.195em 0 #000, 0.000em 0.205em 0 #000, -0.037em 0.195em 0 #000, -0.065em 0.167em 0 #000, -0.075em 0.130em 0 #000, -0.065em 0.093em 0 #000, -0.038em 0.065em 0 #000, -0.000em 0.055em 0 #000, 0.038em 0.065em 0 #000, 0.065em 0.092em 0 #000;
@@ -63,10 +63,10 @@ main { overflow-x: clip; }
 .blue::before, .lilac::before, .magenta::before, .gold::before, .plum::before {
   content: ""; position: absolute; inset: -825px 0 0 -1050px; background: url("img/shapes.webp") 0 0 / 1050px 825px; opacity: 0.13; animation: drift 90s linear infinite;
 }
-/* The first one covers the striped barrier at the front of the board (the bottom eighth of the film) and stops at the squares, so its slant is shallow. */
+/* The first one covers the striped barrier at the front of the board (the bottom eighth of the film) and nips only the edge of the front squares: less climb overall than the other sections, but a taller step, so it still reads as jagged. */
 #pogo-arena {
-  --top: clamp(16px, 2.6vw, 56px); margin-top: calc(var(--top) * -1 - max(var(--hero), 56.25vw) * 0.125); padding-top: calc(var(--top) + 40px); animation: none;
-  clip-path: polygon(0 var(--top), 50% calc(var(--top) * 0.4), 50% calc(var(--top) * 0.63), 100% 0, 100% 100%, 0 100%);
+  --top: clamp(40px, 4.6vw, 100px); margin-top: calc(var(--top) * -1 - max(var(--hero), var(--film)) * var(--strip)); padding-top: calc(var(--top) + 40px); animation: none;
+  clip-path: polygon(0 var(--top), 50% calc(var(--top) * 0.12), 50% calc(var(--top) * 0.88), 100% 0, 100% 100%, 0 100%);
 }
 .plum::before { opacity: 0.07; }
 .gold::before { opacity: 0.2; }
@@ -340,6 +340,10 @@ dialog form { text-align: right; margin-bottom: 12px; }
 @media (max-width: 760px) {
   .band { --h: min(100vw, 72svh); }
 }
+/* Phones: the upright film is 4 by 5, and with its corners off screen the strip needs covering right across. */
+@media (max-width: 760px) { .home { --film: 125vw; --strip: 0.13; } }
+/* A phone on its side: the film gives up height so the blue still shows. */
+@media (max-height: 500px) and (orientation: landscape) { .home { --hero: max(240px, 100svh - 40px); } }
 @media (prefers-reduced-motion: reduce) {
   .js .band:not(.in) .cut { visibility: visible; }
   html { scroll-behavior: auto; }

@@ -190,6 +190,8 @@ const mark = () => {
 };
 track.addEventListener('scroll', mark, { passive: true });
 addEventListener('resize', mark);
+// Turning the phone: the opening film has an upright and a wide version, and a video never swaps by itself.
+small.addEventListener('change', () => { const v = $('.hero video'), on = !v.paused; v.load(); if (on) v.play().catch(() => {}); });
 mark();
 prev.hidden = next.hidden = false;
 prev.onclick = () => go(at - 1);
