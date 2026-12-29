@@ -3,8 +3,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 
-// One picker for both sections: a strip of buttons, back and next, arrow keys.
-function picker(box, items, face, show) {
+// One picker for all three sections: a strip of buttons, back and next, arrow keys.
+function picker(box, items, face, show, first = 5) {
   const strip = $('.strip', box);
   strip.innerHTML = items.map(x => `<button type="button" aria-label="${x.name}">${face(x)}</button>`).join('');
   const all = $$('button', strip); let at = 0;
@@ -24,7 +24,7 @@ function picker(box, items, face, show) {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (step) { e.preventDefault(); pick(at + step); all[at].focus({ preventScroll: true }); }
   });
-  pick(5, true);   // start in the middle, with neighbours on both sides
+  pick(first, true);   // the long rows start in the middle, with neighbours on both sides
   addEventListener('resize', () => { const b = all[at]; strip.scrollLeft = b.offsetLeft + b.offsetWidth / 2 - strip.clientWidth / 2; });
   return step => pick(at + step);
 }
@@ -86,6 +86,28 @@ new IntersectionObserver((e, o) => {
   $('.marquee').innerHTML = `<div class="belt">${row}${still ? '' : row}</div>`;
 }, { rootMargin: '400px' }).observe($('.marquee'));
 
+// A video whose clip changes with the pick. Fetched and played only while on screen.
+function clip(video) {
+  let onScreen = false;
+  if (still) video.controls = true;
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (still) return; onScreen ? video.play().catch(() => {}) : video.pause(); }, { threshold: 0.2 }).observe(video.parentElement);
+  return (file, label) => {
+    video.poster = `${file}.webp`; video.src = `${file}.mp4`; video.setAttribute('aria-label', label);
+    if (onScreen && !still) video.play().catch(() => {});
+  };
+}
+
+// Rider abilities: the animated art and a real example of each one.
+const abilities = [
+  ['trailblazer', 'Trailblazer', '5th hop in a line claims 3 wide'], ['brawler', 'Brawler', 'Rocket a rival, take all their squares'],
+  ['sprinter', 'Sprinter', 'Quick boxes give a speed burst'], ['dasher', 'Dasher', 'Tap to leap 2 squares'],
+].map(([id, name, line]) => ({ id, name, line }));
+const art = clip($('.abilities .card video')), example = clip($('.abilities .phone video')), stage = $('.stage');
+picker($('.abilities'), abilities, a => `<img src="img/abilities/${a.id}.webp" alt="" loading="lazy">`, (a, quiet) => {
+  art(`video/abilities/${a.id}-art`, `The ${a.name} ability`); example(`video/abilities/${a.id}`, `${a.name} in a match`);
+  if (!quiet) { stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap'); }
+}, 0);
+
 // Power-ups: real footage of each one.
 const powers = [
   ['freeze', 'Freeze', 'Stop a rival cold.'], ['mortar', 'Mortar', 'Lob a bomb a few squares ahead.'], ['magnet', 'Magnet', 'Pull nearby squares to your colour.'],
@@ -93,13 +115,8 @@ const powers = [
   ['ghost', 'Ghost', 'Hop straight through other riders.'], ['trap', 'Trap', 'Drop a mine where you land.'], ['splash', 'Splash', 'Claim every square around you.'],
   ['time', 'Time', 'Add seconds to the clock.'],
 ].map(([id, name, line]) => ({ id, name, line }));
-const screen = $('.powers .phone video'); let onScreen = false;
-if (still) screen.controls = true;
-picker($('.powers'), powers, p => `<img src="img/powers/${p.id}.webp" alt="" loading="lazy">`, p => {
-  screen.poster = `video/powers/${p.id}.webp`; screen.src = `video/powers/${p.id}.mp4`; screen.setAttribute('aria-label', `${p.name} in a match`);
-  if (onScreen && !still) screen.play().catch(() => {});
-});
-new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (still) return; onScreen ? screen.play().catch(() => {}) : screen.pause(); }, { threshold: 0.2 }).observe($('.powers .phone'));
+const power = clip($('.powers .phone video'));
+picker($('.powers'), powers, p => `<img src="img/powers/${p.id}.webp" alt="" loading="lazy">`, p => power(`video/powers/${p.id}`, `${p.name} in a match`));
 
 // Slider
 const track = $('.track'), slides = $$('.slide'), dots = $('.dots'), prev = $('.prev'), next = $('.next');
