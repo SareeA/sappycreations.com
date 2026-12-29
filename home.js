@@ -97,16 +97,15 @@ function clip(video) {
   };
 }
 
-// Rider abilities: the animated art and a real example of each one.
+// Rider abilities: each clip opens on the ability's art and wipes to a match.
+// Every button holds a colour and a grey picture, not a CSS filter: the filtered ones went missing in the owner's browser.
 const abilities = [
   ['trailblazer', 'Trailblazer', '5th hop in a line claims 3 wide'], ['brawler', 'Brawler', 'Rocket a rival, take all their squares'],
   ['sprinter', 'Sprinter', 'Quick boxes give a speed burst'], ['dasher', 'Dasher', 'Tap to leap 2 squares'],
 ].map(([id, name, line]) => ({ id, name, line }));
-const art = clip($('.abilities .card video')), example = clip($('.abilities .phone video')), stage = $('.stage');
-picker($('.abilities'), abilities, a => `<img src="img/abilities/${a.id}.webp" alt="" loading="lazy">`, (a, quiet) => {
-  art(`video/abilities/${a.id}-art`, `The ${a.name} ability`); example(`video/abilities/${a.id}`, `${a.name} in a match`);
-  if (!quiet) { stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap'); }
-}, 0);
+const example = clip($('.abilities .phone video'));
+picker($('.abilities'), abilities, a => `<img class="lit" src="img/abilities/${a.id}.webp" alt=""><img class="grey" src="img/abilities/${a.id}-grey.webp" alt="">`,
+  a => example(`video/abilities/${a.id}`, `${a.name} in a match`), 0);
 
 // Power-ups: real footage of each one.
 const powers = [
