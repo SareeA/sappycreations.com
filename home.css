@@ -181,8 +181,8 @@ main { overflow-x: clip; }
   34% { clip-path: polygon(0 calc(50% + var(--edge) * 0.48), 50% calc(50% - var(--edge) * 0.13), 50% calc(50% + var(--edge) * 0.09), 100% calc(50% - var(--edge) * 0.53), 100% calc(50% - var(--edge) * 0.47), 50% calc(50% + var(--edge) * 0.15), 50% calc(50% - var(--edge) * 0.07), 0 calc(50% + var(--edge) * 0.54)); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
   74% { clip-path: polygon(0 calc(var(--edge) * 0.86), 50% calc(var(--edge) * 0.2), 50% calc(var(--edge) * 0.55), 100% calc(var(--edge) * -0.14), 100% calc(100% - var(--edge) * 0.86), 50% calc(100% - var(--edge) * 0.2), 50% calc(100% - var(--edge) * 0.55), 0 calc(100% + var(--edge) * 0.14)); animation-timing-function: ease-in-out; }
 }
-.abilities .strip { justify-content: center; gap: 22px; padding: 10px 12px; overflow: visible; -webkit-mask: none; mask: none; }
-.abilities .strip button { width: 112px; height: 90px; border: 0; background: none; transform: none; filter: none; }
+.abilities .strip { justify-content: center; gap: 34px; padding: 22px 12px 18px; overflow: visible; -webkit-mask: none; mask: none; }
+.abilities .strip button { width: 180px; height: 146px; border: 0; background: none; transform: none; filter: none; }
 .abilities .strip button img { transform: none; }
 .abilities .strip button[aria-pressed="true"] { scale: 1.2; background: none; }
 .abilities .strip .lit, .abilities .strip button:hover .grey, .abilities .strip [aria-pressed="true"] .grey { display: none; }
@@ -322,8 +322,8 @@ dialog form { text-align: right; margin-bottom: 12px; }
   .giant .duo { grid-template-columns: 1fr; gap: 40px; }
   .giant > .rays { left: 50%; top: 30%; }
   .card { width: min(330px, 84vw); }
-  .abilities .strip { gap: 6px; }
-  .abilities .strip button { flex: 0 1 100px; min-width: 0; height: 74px; }
+  .abilities .strip { gap: 4px; padding-inline: 4px; }
+  .abilities .strip button { flex: 0 1 160px; min-width: 0; height: clamp(84px, 19vw, 130px); }
   .abilities .say p { min-height: 2.8em; }
   .wall { padding: 0 16px; }
   .tall { flex-wrap: wrap; }
