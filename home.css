@@ -145,16 +145,46 @@ main { overflow-x: clip; }
 .powers .strip button img { transform: none; }
 .powers .strip button[aria-pressed="true"] { background: none; }
 
-/* Abilities: one big phone, as tall as leaves room for the row and the words under it. The video is the only thing moving. */
+/* Abilities: the match runs across the whole page, cut above and below by the same stepped edge as the sections. */
 .abilities::before { animation: none; }
-.abilities .phone { width: min(880px, 100% - 32px, max(560px, (100svh - 350px) * 1.78)); margin: 22px auto 10px; }
-.abilities .strip { justify-content: center; gap: 22px; padding: 18px 12px; overflow: visible; -webkit-mask: none; mask: none; }
-.abilities .strip button { width: 124px; height: 100px; border: 0; background: none; transform: none; filter: none; }
+.band { --h: min(56.25vw, 100svh - 150px); position: relative; height: max(var(--h), var(--edge) * 2.4); margin: calc(var(--edge) * -0.4 + 34px) 0 calc(var(--edge) * -0.4 + 26px); }
+.cut {
+  position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  clip-path: polygon(0 var(--edge), 50% calc(var(--edge) * 0.4), 50% calc(var(--edge) * 0.63), 100% 0, 100% calc(100% - var(--edge)), 50% calc(100% - var(--edge) * 0.37), 50% calc(100% - var(--edge) * 0.6), 0 100%);
+}
+.cut.held { cursor: grabbing; }
+.reel, .reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel { background: var(--dark); box-shadow: 0 0 0 6px #000; }   /* the line is the seam you see while swiping */
+.reel img, .reel video { object-fit: cover; object-position: 50% 60%; pointer-events: none; }
+.reel video { opacity: 0; }
+.reel.live video { opacity: 1; }
+.go { position: absolute; left: calc(50% - 48px); top: calc(50% - 38px); width: 96px; height: 76px; padding: 0 0 8px; }
+.go::before { content: ""; display: block; width: 0; margin: auto; border: solid transparent; border-width: 17px 0 17px 28px; border-left-color: var(--dark); }
+.go[hidden] { display: none; }
+/* It arrives as a gold crack that shoots across the page, then snaps open past its size and settles. */
+.cut::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffe45c, #ffb700); opacity: 0; pointer-events: none; }
+.js .band:not(.in) .cut { visibility: hidden; }
+.js .band.in .cut { animation: crack 0.62s both; }
+.js .band.in .cut::after { animation: flash 0.62s both; }
+@keyframes flash { from, 38% { opacity: 1; } 75%, to { opacity: 0; } }
+@keyframes crack {
+  0% { clip-path: polygon(0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5), 0 calc(50% + var(--edge) * 0.5)); animation-timing-function: ease-in; }
+  34% { clip-path: polygon(0 calc(50% + var(--edge) * 0.48), 50% calc(50% - var(--edge) * 0.13), 50% calc(50% + var(--edge) * 0.09), 100% calc(50% - var(--edge) * 0.53), 100% calc(50% - var(--edge) * 0.47), 50% calc(50% + var(--edge) * 0.15), 50% calc(50% - var(--edge) * 0.07), 0 calc(50% + var(--edge) * 0.54)); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  74% { clip-path: polygon(0 calc(var(--edge) * 0.86), 50% calc(var(--edge) * 0.2), 50% calc(var(--edge) * 0.55), 100% calc(var(--edge) * -0.14), 100% calc(100% - var(--edge) * 0.86), 50% calc(100% - var(--edge) * 0.2), 50% calc(100% - var(--edge) * 0.55), 0 calc(100% + var(--edge) * 0.14)); animation-timing-function: ease-in-out; }
+}
+.abilities .strip { justify-content: center; gap: 22px; padding: 10px 12px; overflow: visible; -webkit-mask: none; mask: none; }
+.abilities .strip button { width: 112px; height: 90px; border: 0; background: none; transform: none; filter: none; }
 .abilities .strip button img { transform: none; }
 .abilities .strip button[aria-pressed="true"] { scale: 1.2; background: none; }
 .abilities .strip .lit, .abilities .strip button:hover .grey, .abilities .strip [aria-pressed="true"] .grey { display: none; }
 .abilities .strip button:hover .lit, .abilities .strip [aria-pressed="true"] .lit { display: block; }
-.abilities .say p { font-size: clamp(18px, 1.7vw, 22px); color: #4a0a9a; }
+.abilities .say { position: relative; padding-top: 0; }
+.abilities .say p { min-height: 0; margin-top: 8px; font-size: clamp(18px, 1.7vw, 22px); color: #4a0a9a; }
+
+/* Google's own badge, untouched. Its picture has the clear space Google asks for built in. */
+.gplay { display: block; width: min(400px, 92%); margin: 0 auto; transition: scale 0.15s; }
+.gplay img { display: block; width: 100%; height: auto; }
+.gplay:hover { scale: 1.04; }
 
 .say { display: grid; grid-template-columns: auto minmax(0, 440px) auto; justify-content: center; align-items: start; gap: 24px; padding: 16px 16px 0; }
 .say h3 { margin: 0; font-size: clamp(29px, 3.6vw, 44px); line-height: 1.1; letter-spacing: 0.05em; text-shadow: var(--ink); }
@@ -285,6 +315,7 @@ dialog form { text-align: right; margin-bottom: 12px; }
   .card { width: min(330px, 84vw); }
   .abilities .strip { gap: 6px; }
   .abilities .strip button { flex: 0 1 100px; min-width: 0; height: 74px; }
+  .abilities .say p { min-height: 2.8em; }
   .wall { padding: 0 16px; }
   .tall { flex-wrap: wrap; }
   .tall button { flex: 0 0 47%; margin: 4px 0; }
@@ -297,7 +328,11 @@ dialog form { text-align: right; margin-bottom: 12px; }
   .bar.top { translate: 0 -120%; }   /* the big Play button is already on a phone's first screen */
   .bar .btn { font-size: 19px; }
 }
+@media (max-width: 760px) {
+  .band { --h: min(100vw, 72svh); }
+}
 @media (prefers-reduced-motion: reduce) {
+  .js .band:not(.in) .cut { visibility: visible; }
   html { scroll-behavior: auto; }
   .home *, .home *::before { animation: none !important; transition: none !important; }
   .js .punch, .js .slide-in { opacity: 1; }

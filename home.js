@@ -97,15 +97,70 @@ function clip(video) {
   };
 }
 
-// Rider abilities: each clip opens on the ability's art and wipes to a match.
-// Every button holds a colour and a grey picture, not a CSS filter: the filtered ones went missing in the owner's browser.
+// Rider abilities: a band of match video across the page, cut by the page's own stepped edge. Swipe or drag it sideways.
+// Clips: video/abilities/<id>.mp4 (16:9) and <id>-s.mp4 (square, for phones); the .webp of each is its first picture.
 const abilities = [
   ['trailblazer', 'Trailblazer', '5th hop in a line claims 3 wide'], ['brawler', 'Brawler', 'Rocket a rival, take all their squares'],
   ['sprinter', 'Sprinter', 'Quick boxes give a speed burst'], ['dasher', 'Dasher', 'Tap to leap 2 squares'],
 ].map(([id, name, line]) => ({ id, name, line }));
-const example = clip($('.abilities .phone video'));
-picker($('.abilities'), abilities, a => `<img class="lit" src="img/abilities/${a.id}.webp" alt=""><img class="grey" src="img/abilities/${a.id}-grey.webp" alt="">`,
-  a => example(`video/abilities/${a.id}`, `${a.name} in a match`), 0);
+const band = $('.band'), cut = $('.cut', band), many = abilities.length, small = matchMedia('(max-width: 760px)');
+let pos = 0, want = 0, inView = false, glide;   // pos: where the row is; 1.5 is half way between the second and the third
+cut.innerHTML = abilities.map(() => '<div class="reel"><img alt="" draggable="false"><video muted loop playsinline preload="none"></video></div>').join('') + '<button class="btn go" type="button" aria-label="Play the clip"></button>';
+const reels = $$('.reel', cut), films = reels.map(r => $('video', r)), playBtn = $('.go', cut);
+// The row is a ring: every reel sits at its shortest way round from the middle.
+const ring = d => ((d + many / 2) % many + many) % many - many / 2;
+const place = p => { pos = p; reels.forEach((r, i) => { const d = ring(i - p); r.style.transform = `translate3d(${d * 100}%, 0, 0)`; r.style.visibility = Math.abs(d) < 1 ? 'visible' : 'hidden'; }); };
+const file = i => `video/abilities/${abilities[i].id}${small.matches ? '-s' : ''}`;
+const dress = () => reels.forEach((r, i) => { $('img', r).src = `${file(i)}.webp`; r.classList.remove('live'); films[i].removeAttribute('src'); films[i].load(); });
+function rest(v) { v.pause(); v.parentElement.classList.remove('live'); if (v.readyState) v.currentTime = 0; }
+function roll() {
+  const v = films[want];
+  films.forEach(f => { if (f !== v) rest(f); });
+  if (!inView) return v.pause();
+  if (!v.getAttribute('src')) v.src = `${file(want)}.mp4`;
+  // The picture stays on top until the video has really drawn something, so there is never a black moment.
+  const live = () => { if (!v.paused) v.parentElement.classList.add('live'); };
+  v.requestVideoFrameCallback ? v.requestVideoFrameCallback(live) : v.addEventListener('timeupdate', live, { once: true });
+  v.play().then(() => { playBtn.hidden = true; }, e => { if (e.name === 'NotAllowedError') playBtn.hidden = false; });
+}
+function slideTo(target) {
+  cancelAnimationFrame(glide);
+  const from = pos, way = ring(target - pos), t0 = performance.now(), time = still ? 0 : 260 + 90 * Math.min(2, Math.abs(way));
+  const tick = now => {
+    const k = time ? Math.min(1, (now - t0) / time) : 1;
+    place(from + way * (1 - (1 - k) ** 3));
+    if (k < 1) glide = requestAnimationFrame(tick); else { place(target); if (!still) roll(); else films.forEach(rest), playBtn.hidden = false; }
+  };
+  time ? glide = requestAnimationFrame(tick) : tick(t0);
+}
+playBtn.hidden = !still; playBtn.onclick = roll;
+const turnTo = picker($('.abilities'), abilities, a => `<img class="lit" src="img/abilities/${a.id}.webp" alt=""><img class="grey" src="img/abilities/${a.id}-grey.webp" alt="">`, (a, quiet) => {
+  want = abilities.indexOf(a);
+  reels.forEach((r, i) => r.setAttribute('aria-hidden', i !== want)); films[want].setAttribute('aria-label', `${a.name} in a match`);
+  quiet ? place(want) : slideTo(want);
+}, 0);
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); dress(); small.addEventListener('change', () => { dress(); if (!still) roll(); }); } }, { rootMargin: '900px' }).observe(band);
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!still) roll(); else if (!inView) films.forEach(v => v.pause()); }, { threshold: 0.2 }).observe(band);
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); band.classList.add('in'); } }, { rootMargin: '0px 0px -38% 0px' }).observe(band);
+// Dragging: sideways moves the row, up and down still scrolls the page (touch-action in the styles).
+let hold = null;
+cut.addEventListener('pointerdown', e => { if (e.button || e.target === playBtn) return; cancelAnimationFrame(glide); hold = { id: e.pointerId, x: e.clientX, at: pos, last: e.clientX, when: e.timeStamp, speed: 0, moved: false }; });
+cut.addEventListener('pointermove', e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const dx = e.clientX - hold.x;
+  if (!hold.moved) { if (Math.abs(dx) < 8) return; hold.moved = true; hold.x = e.clientX; cut.setPointerCapture(e.pointerId); cut.classList.add('held'); return; }
+  if (e.timeStamp > hold.when) hold.speed = 0.6 * (e.clientX - hold.last) / (e.timeStamp - hold.when) + 0.4 * hold.speed;
+  hold.last = e.clientX; hold.when = e.timeStamp;
+  place(hold.at - Math.max(-1, Math.min(1, dx / cut.clientWidth)));
+});
+const drop = e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const { moved, speed, at, when } = hold; hold = null; cut.classList.remove('held');
+  const gone = ring(pos - at), quick = e.type === 'pointerup' && e.timeStamp - when < 90 && Math.abs(speed) > 0.35;
+  const to = moved && (quick ? (speed < 0) === (gone > 0) : Math.abs(gone) > 0.22) ? Math.sign(gone) : 0;
+  to && e.type === 'pointerup' ? turnTo(Math.round(ring(at + to - want))) : slideTo(want);
+};
+cut.addEventListener('pointerup', drop); cut.addEventListener('pointercancel', drop);
 
 // Power-ups: real footage of each one.
 const powers = [
